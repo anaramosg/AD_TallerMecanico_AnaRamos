@@ -10,7 +10,16 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Objects;
-
+// Indica cómo guardar y reconstruir los distintos tipos(mecánico, revisión) de Trabajo en JSON.
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.PROPERTY,
+        property = "tipo"
+)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = Revision.class, name = "Revisión"),
+        @JsonSubTypes.Type(value = Mecanico.class, name = "Mecánico")
+})
 
 public abstract class Trabajo {
     public static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -19,6 +28,7 @@ public abstract class Trabajo {
     private Cliente cliente;
     private Vehiculo vehiculo;
 
+    // Guarda y lee las fechas con el formato año-mes-día.
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaInicio;
     @JsonFormat(pattern = "yyyy-MM-dd")
@@ -130,7 +140,8 @@ public abstract class Trabajo {
         setFechaFin(fechaFin);
     }
 
-
+    // Evita que Jackson incluya en el JSON el precio, porque se calcula a partir de los datos del trabajo.
+    @JsonIgnore
     public float getPrecio() {
         return getPrecioFijo() + getPrecioEspecifico();
     }
@@ -143,6 +154,7 @@ public abstract class Trabajo {
         return (estaCerrado()) ? (int) ChronoUnit.DAYS.between(fechaInicio, fechaFin) : 0;
     }
 
+    @JsonIgnore
     public abstract float getPrecioEspecifico();
 
     @Override
