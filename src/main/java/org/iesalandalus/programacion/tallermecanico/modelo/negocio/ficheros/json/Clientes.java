@@ -25,6 +25,7 @@ public class Clientes implements IClientes {
         mapper = new ObjectMapper();
     }
 
+    // Devuelve la instancia única de Clientes y la crea si aún no existe.
     protected static Clientes getInstancia(){
         if(instancia == null){
            instancia = new Clientes();
