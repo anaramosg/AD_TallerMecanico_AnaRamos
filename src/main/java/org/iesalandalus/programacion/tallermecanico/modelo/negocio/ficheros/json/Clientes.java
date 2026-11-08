@@ -52,7 +52,7 @@ public class Clientes implements IClientes {
         try { // Abrir y leer un fichero puede fallar
             JsonNode raiz = mapper.readTree(fichero); // mapper.readTree(fichero) lee el JSON y lo representa como un árbol de nodos(JsonNode), fichero es el FICHERO_CLIENTES que esta vacio
 
-            if (raiz.isArray()) { // Comprueba que el elemento principal es un array JSON
+            if (raiz != null && raiz.isArray()) { // Comprueba que el elemento principal es un array JSON
                 return mapper.convertValue(
                         raiz,
                         new TypeReference<List<Cliente>>() {}
@@ -107,17 +107,21 @@ public class Clientes implements IClientes {
     }
 
     @Override
-    public Cliente modificar(Cliente cliente, String nombre, String telefono) throws  TallerMecanicoExcepcion{
+    public Cliente modificar(Cliente cliente, String nombre, String telefono) throws  TallerMecanicoExcepcion {
+        Objects.requireNonNull(cliente, "No se puede modificar un cliente nulo.");
         List<Cliente> clientes = leer();
+
         for (Cliente clienteEncontrado : clientes) {
-            if (nombre != null) {
-                clienteEncontrado.setNombre(nombre);
+            if (clienteEncontrado.equals(cliente)) {
+                if (nombre != null) {
+                    clienteEncontrado.setNombre(nombre);
+                }
+                if (telefono != null) {
+                    clienteEncontrado.setTelefono(telefono);
+                }
+                escribir(clientes);
+                return clienteEncontrado;
             }
-            if (telefono != null) {
-                clienteEncontrado.setTelefono(telefono);
-            }
-            escribir(clientes);
-            return clienteEncontrado;
         }
         throw new TallerMecanicoExcepcion("No existe ningún cliente con ese DNI.");
     }
