@@ -44,7 +44,6 @@ public class Clientes implements IClientes {
 
     public List<Cliente> leer(){
         File fichero = new File(FICHERO_CLIENTES);
-        // lectura del json
         if(!fichero.exists()){  // Si fichero no existe
             return new ArrayList<>(); // Devuelve una lista vacia
         }
@@ -143,7 +142,7 @@ public class Clientes implements IClientes {
 
     @Override
     public void borrar(Cliente cliente) throws TallerMecanicoExcepcion{
-        Objects.requireNonNull(cliente, "No se puede borrar un cliente nulo");
+        Objects.requireNonNull(cliente, "No se puede borrar un cliente nulo.");
 
         List<Cliente> clientes = leer();
 //        int indice = clientes.indexOf(cliente);

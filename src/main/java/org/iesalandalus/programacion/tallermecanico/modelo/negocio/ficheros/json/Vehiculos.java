@@ -7,7 +7,6 @@ import com.fasterxml.jackson.databind.DatabindException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.iesalandalus.programacion.tallermecanico.modelo.TallerMecanicoExcepcion;
-import org.iesalandalus.programacion.tallermecanico.modelo.dominio.Cliente;
 import org.iesalandalus.programacion.tallermecanico.modelo.dominio.Vehiculo;
 import org.iesalandalus.programacion.tallermecanico.modelo.negocio.IVehiculos;
 
@@ -43,7 +42,6 @@ public class Vehiculos implements IVehiculos {
 
     public List<Vehiculo> leer(){
         File fichero = new File(FICHERO_VEHICULOS);
-        // lectura del json
         if(!fichero.exists()){  // Si fichero no existe
             return new ArrayList<>(); // Devuelve una lista vacia
         }
@@ -96,7 +94,7 @@ public class Vehiculos implements IVehiculos {
         List<Vehiculo> vehiculos = leer();
 
         if (vehiculos.contains(vehiculo)) {
-            throw new TallerMecanicoExcepcion("Ya existe un vehículo con ese DNI.");
+            throw new TallerMecanicoExcepcion("Ya existe un vehículo con esa matrícula.");
         }
 
         vehiculos.add(vehiculo);
@@ -113,7 +111,7 @@ public class Vehiculos implements IVehiculos {
 
     @Override
     public void borrar(Vehiculo vehiculo)throws TallerMecanicoExcepcion{
-        Objects.requireNonNull(vehiculo, "No se puede borrar un vehículo nulo");
+        Objects.requireNonNull(vehiculo, "No se puede borrar un vehículo nulo.");
 
         List<Vehiculo> vehiculos = leer();
         boolean borrado = vehiculos.removeIf(c -> c.equals(vehiculo));
