@@ -53,10 +53,7 @@ public class Clientes implements IClientes {
             JsonNode raiz = mapper.readTree(fichero); // mapper.readTree(fichero) lee el JSON y lo representa como un árbol de nodos(JsonNode), fichero es el FICHERO_CLIENTES que esta vacio
 
             if (raiz != null && raiz.isArray()) { // Comprueba que el elemento principal es un array JSON
-                return mapper.convertValue(
-                        raiz,
-                        new TypeReference<List<Cliente>>() {}
-                );
+                return mapper.convertValue(raiz, new TypeReference<List<Cliente>>() {});
             }
         }  catch (JsonProcessingException e) { // el json no se puede interpretar por alguna coma o algo mal puesto
             System.out.println("El JSON de clientes no tiene un formato válido: " + e.getMessage());

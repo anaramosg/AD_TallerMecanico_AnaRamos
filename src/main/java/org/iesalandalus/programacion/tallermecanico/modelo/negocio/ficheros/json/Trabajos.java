@@ -18,7 +18,6 @@ import java.util.*;
 
 public class Trabajos implements ITrabajos {
     private static final String FICHERO_TRABAJOS = String.format("%s%s%s%s%s%s%s", "datos", File.separator, "ficheros", File.separator, "json", File.separator, "trabajos.json");
-//    private static final TypeReference TYPE_LIST_TRABAJO   =
     private static Trabajos instancia;
     private static ObjectMapper mapper;
 
@@ -48,10 +47,7 @@ public class Trabajos implements ITrabajos {
             JsonNode raiz = mapper.readTree(fichero); // mapper.readTree(fichero) lee el JSON y lo representa como un árbol de nodos(JsonNode), fichero es el FICHERO_TRABAJOS que esta vacio
 
             if (raiz != null && raiz.isArray()) { // Comprueba que el elemento principal es un array JSON
-                return mapper.convertValue(
-                        raiz,
-                        new TypeReference<List<Trabajo>>() {}
-                );
+                return mapper.convertValue(raiz, new TypeReference<List<Trabajo>>() {});
             }
         }  catch (JsonProcessingException e) { // el json no se puede interpretar por alguna coma o algo mal puesto
             System.out.println("El JSON de trabajos no tiene un formato válido: " + e.getMessage());
