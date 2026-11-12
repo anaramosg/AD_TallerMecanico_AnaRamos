@@ -1,5 +1,6 @@
 package org.iesalandalus.programacion.tallermecanico.modelo.negocio.ficheros.json;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.exc.StreamWriteException;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -24,6 +25,7 @@ public class Trabajos implements ITrabajos {
     private Trabajos(){
         mapper = new ObjectMapper();
         mapper.registerModule(new JavaTimeModule());
+        mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
     }
 
     // Devuelve la instancia única de Trabajos y la crea si aún no existe.
@@ -64,7 +66,7 @@ public class Trabajos implements ITrabajos {
             if (fichero.getParentFile() != null) {
                 fichero.getParentFile().mkdirs();
             }
-            mapper.writerWithDefaultPrettyPrinter().writeValue(fichero, trabajos );
+            mapper.writerFor(new TypeReference<List<Trabajo>>() {}).withDefaultPrettyPrinter().writeValue(fichero, trabajos);
 
         } catch ( StreamWriteException e) {
             System.out.println(" ERROR: El fichero json " + fichero.getName() + " presenta errores de sintaxis");

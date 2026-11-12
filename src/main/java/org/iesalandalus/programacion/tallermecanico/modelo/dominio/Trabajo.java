@@ -1,9 +1,6 @@
 package org.iesalandalus.programacion.tallermecanico.modelo.dominio;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.*;
 import org.iesalandalus.programacion.tallermecanico.modelo.TallerMecanicoExcepcion;
 
 import java.time.LocalDate;
@@ -17,9 +14,11 @@ import java.util.Objects;
         property = "tipo"
 )
 @JsonSubTypes({
-        @JsonSubTypes.Type(value = Revision.class, name = "Revisión"),
-        @JsonSubTypes.Type(value = Mecanico.class, name = "Mecánico")
+        @JsonSubTypes.Type(value = Mecanico.class, name = "Mecanico"),
+        @JsonSubTypes.Type(value = Revision.class, name = "Revision")
 })
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
 
 public abstract class Trabajo {
     public static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -103,7 +102,7 @@ public abstract class Trabajo {
     public LocalDate getFechaFin() {
         return fechaFin;
     }
-
+    @JsonProperty
     private void setFechaFin(LocalDate fechaFin) {
         Objects.requireNonNull(fechaFin, "La fecha de fin no puede ser nula.");
         if (fechaFin.isBefore(fechaInicio)) {

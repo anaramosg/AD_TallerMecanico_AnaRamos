@@ -5,7 +5,7 @@ import org.iesalandalus.programacion.tallermecanico.modelo.negocio.IFuenteDatos;
 import org.iesalandalus.programacion.tallermecanico.modelo.negocio.ITrabajos;
 import org.iesalandalus.programacion.tallermecanico.modelo.negocio.IVehiculos;
 
-public class FuentesDatosFicherosJSON implements IFuenteDatos {
+public class FuenteDatosFicherosJSON implements IFuenteDatos {
 
     @Override
     public IClientes crearClientes() {
