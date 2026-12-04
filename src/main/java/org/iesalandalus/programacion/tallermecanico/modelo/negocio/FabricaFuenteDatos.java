@@ -1,6 +1,7 @@
 package org.iesalandalus.programacion.tallermecanico.modelo.negocio;
 
 import org.iesalandalus.programacion.tallermecanico.modelo.negocio.ficheros.json.FuenteDatosFicherosJSON;
+import org.iesalandalus.programacion.tallermecanico.modelo.negocio.mysql.FuenteDatosFicherosMySQL;
 import org.iesalandalus.programacion.tallermecanico.modelo.negocio.ficheros.xml.FuenteDatosFicherosXML;
 
 
@@ -17,6 +18,13 @@ public enum FabricaFuenteDatos {
         @Override
         public IFuenteDatos crear() {
             return new FuenteDatosFicherosJSON();
+        }
+    },
+
+    MYSQL {
+        @Override
+        public IFuenteDatos crear() {
+            return new FuenteDatosFicherosMySQL();
         }
     };
 

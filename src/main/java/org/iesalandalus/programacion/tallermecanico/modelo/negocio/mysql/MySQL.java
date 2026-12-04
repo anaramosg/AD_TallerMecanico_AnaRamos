@@ -1,4 +1,4 @@
-package org.iesalandalus.programacion.tallermecanico.modelo.negocio.ficheros.mysql;
+package org.iesalandalus.programacion.tallermecanico.modelo.negocio.mysql;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
