@@ -18,6 +18,7 @@ public class MySQL {
 
     public static Connection getConexion()
     {
+
         if (conexion != null) {
             return conexion;
         }

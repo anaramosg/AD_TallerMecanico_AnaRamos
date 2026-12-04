@@ -39,7 +39,7 @@ public class Clientes implements IClientes {
         //Lista clientes
         List<Cliente> clientes = new ArrayList<>();
 
-        //Consulta para obtener todo de clientes
+        //Consulta para obtener todos de clientes
         String sql = "SELECT nombre, dni, telefono FROM clientes";
 
         try (PreparedStatement sentencia = conexion.prepareStatement(sql);
